@@ -5,6 +5,26 @@ const history = document.querySelector('.history-list')
 const heightInput = document.querySelector("#height")
 const weightInput = document.querySelector("#weight")
 const resetBtn = document.querySelector("#reset-btn")
+let bmiHistory = JSON.parse(localStorage.getItem("bmiHistory")) || [];
+
+function renderHistory() {
+    history.innerHTML = "";
+
+    bmiHistory.forEach(item => {
+        const li = document.createElement("li");
+
+        li.innerHTML = `
+        <span>Height: ${item.height}</span>
+        <span>Weight: ${item.weight}</span>
+        <span>BMI: ${item.bmi}</span>
+        `;
+
+        history.appendChild(li);
+    });
+}
+renderHistory();
+
+
 
 form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -25,6 +45,18 @@ form.addEventListener("submit", function (e) {
     const bmi = Number((weight / ((height / 100) ** 2)).toFixed(2))
     bmiValue.textContent = bmi;
 
+    const record = {
+        height: heightInput.value + heightUnit,
+        weight: weightInput.value + weightUnit,
+        bmi: bmi
+    };
+    bmiHistory.unshift(record);
+    if (bmiHistory.length > 10) {
+    bmiHistory.pop();}
+    localStorage.setItem("bmiHistory", JSON.stringify(bmiHistory));
+    renderHistory()
+
+
     if (bmi < 18.5) {
         bmiStatus.textContent = "Underweight"
         bmiStatus.style.color = "orange"
@@ -42,22 +74,22 @@ form.addEventListener("submit", function (e) {
         bmiStatus.style.color = "red"
     }
 
-
-    const newElement = document.createElement('li');
-    newElement.innerHTML = `<span>Height: ${heightInput.value}${heightUnit}</span>
-                            <span>Weight: ${weightInput.value}${weightUnit}</span>
-                            <span>BMI: ${bmi}</span>
-    `;
-    history.prepend(newElement)
-
     heightInput.value = "";
     weightInput.value = "";
 
-    resetBtn.addEventListener("click", function(){
-    heightInput.value = ""
-    weightInput.value = ""
-    bmiValue.textContent = "-"
-    bmiStatus.textContent = ""
-})
 })
 
+resetBtn.addEventListener("click", function () {
+
+    heightInput.value = ""
+    weightInput.value = ""
+
+    bmiValue.textContent = "-"
+    bmiStatus.textContent = ""
+
+    history.innerHTML = ""
+
+    bmiHistory = []
+    localStorage.removeItem("bmiHistory")
+
+})
