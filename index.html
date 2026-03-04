@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main>
+        <div class="container">
+            <div class="calculator">
+                <h1>BMI Calculator</h1>
+                <form action="submit">
+                    <div class="input-group">
+                        <input type="number" id="height" placeholder="Enter height" min="0" step="any" required>
+                        <select id="height-unit">
+                            <option value="cm">cm</option>
+                            <option value="m">m</option>
+                            <option value="ft">ft</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <input type="number" id="weight" placeholder="Enter weight" min="0" step="any" required>
+                        <select id="weight-unit">
+                            <option value="kg">kg</option>
+                            <option value="g">g</option>
+                            <option value="lb">lb</option>
+                        </select>
+                    </div>
+
+                    <button class="clacutate-btn">Calculate BMI</button>
+                </form>
+                <button id="reset-btn">Reset</button>
+            </div>
+            <div class="result-section">
+                <div class="bmi-result">
+                    <h2>Your BMI IS</h2>
+                    <h1 id="bmi-value">-</h1>
+                    <p id="bmi-status">Normal Weight</p>
+                </div>
+
+                <div class="history">
+                    <h3>Previous Calculations</h3>
+                    <ul class="history-list">
+                    
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
